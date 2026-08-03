@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# private content — never committed to this public repo (served via env var)
+/assets/
+
 # typescript
 *.tsbuildinfo
 

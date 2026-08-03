@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { FamilyPrayerSection } from "./FamilyPrayerSection";
 
 const LIVE_FEATURES = [
   "Daily Mass readings (USCCB) — First Reading, Psalm, Gospel",
@@ -90,6 +91,7 @@ export function MobileMenu() {
 
               <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
               <MenuSection title="On the roadmap" items={ROADMAP_FEATURES} bullet="dot" />
+              <FamilyPrayerSection />
             </div>
           </div>,
           document.body
