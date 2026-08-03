@@ -15,7 +15,7 @@ export function GospelCommentaryCard({
         <p className="text-xs font-medium uppercase tracking-wide text-muted">
           Gospel Commentary
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground/90">
           No reflection is available for this date right now — please check back later.
         </p>
       </section>
@@ -30,7 +30,7 @@ export function GospelCommentaryCard({
       {commentary.title && (
         <p className="mt-3 text-sm font-semibold leading-snug">{commentary.title}</p>
       )}
-      <p className="mt-2 text-sm leading-relaxed text-foreground/90">{commentary.excerpt}</p>
+      <p className="mt-2 text-[0.95rem] leading-relaxed text-foreground/90">{commentary.excerpt}</p>
       <p className="mt-3 text-xs text-muted">Source: {commentary.sourceName}</p>
       <a
         href={commentary.url}

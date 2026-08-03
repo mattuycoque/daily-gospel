@@ -70,7 +70,7 @@ export function ReadingsView({ readings }: { readings: DailyReadings }) {
           <p className="mt-1 text-sm font-medium text-foreground">
             {byKind.gospel.citation}
           </p>
-          <p className="mt-4 whitespace-pre-line text-[1.05rem] leading-relaxed">
+          <p className="mt-4 whitespace-pre-line text-[0.95rem] leading-relaxed text-foreground/90">
             {byKind.gospel.text}
           </p>
         </article>

@@ -6,7 +6,7 @@ export function CommentaryCard({ commentary }: { commentary: Commentary }) {
       <p className="text-xs font-medium uppercase tracking-wide text-muted">
         A word from St. Josemaria Escriva
       </p>
-      <blockquote className="mt-3 text-[1.05rem] leading-relaxed">
+      <blockquote className="mt-3 text-[0.95rem] leading-relaxed text-foreground/90">
         &ldquo;{commentary.quote.text}&rdquo;
       </blockquote>
       <p className="mt-3 text-sm text-muted">— {commentary.quote.work}</p>
