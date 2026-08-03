@@ -2,11 +2,11 @@ import { notFound, redirect } from "next/navigation";
 import { DateNav } from "@/components/DateNav";
 import { ReadingsView } from "@/components/ReadingsView";
 import { CommentaryCard } from "@/components/CommentaryCard";
-import { OpusDeiCommentaryCard } from "@/components/OpusDeiCommentaryCard";
+import { GospelCommentaryCard } from "@/components/GospelCommentaryCard";
 import { clampToWindow, isWithinWindow, todayIsoInTimeZone } from "@/lib/dates";
 import { getDailyReadings } from "@/lib/readings";
 import { getEnrichedCommentary } from "@/lib/commentary/escriva";
-import { getOnlineGospelCommentary } from "@/lib/commentary/opusdei";
+import { getOnlineGospelCommentary } from "@/lib/commentary/gospelCommentary";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -44,7 +44,7 @@ export default async function ReadingPage({
       <DateNav date={date} todayIso={todayIso} />
       <ReadingsView readings={readings} />
       <CommentaryCard commentary={commentary} />
-      <OpusDeiCommentaryCard commentary={onlineCommentary} />
+      <GospelCommentaryCard commentary={onlineCommentary} />
     </>
   );
 }

@@ -12,11 +12,10 @@ Gospel — with commentary, built with Next.js and deployed on Vercel.
   window around today, with prev/next arrows disabled at the boundary
 - **Liturgical calendar** — universal feast/rank parsing plus an Opus Dei
   calendar overlay for its own proper feast days
-- **Gospel commentary**, sourced in this priority order and refreshed daily:
-  1. [Opus Dei](https://opusdei.org/en/section/gospel-commentary/) (linked out to;
-     their site blocks automated scraping)
-  2. [Catholic Daily Reflections](https://catholic-daily-reflections.com) (My Catholic Life!)
-  3. [Lumen Impulse](https://github.com/michaelporwol/lumen-impulse) — nightly
+- **Gospel commentary**, sourced live from global English Catholic daily-reflection
+  sites, in this priority order and refreshed daily:
+  1. [Catholic Daily Reflections](https://catholic-daily-reflections.com) (My Catholic Life!)
+  2. [Lumen Impulse](https://github.com/michaelporwol/lumen-impulse) — nightly
      AI-generated English reflection, CC BY 4.0, via [lumenexamen.com](https://lumenexamen.com)
 - **A word from St. Josemaria Escriva** — a curated quote matched by theme to
   the day's Gospel, plus a daily rotating link to a numbered point of *The Way*
@@ -47,8 +46,7 @@ Ideas for future integrations, drawn in part from the
 |---|---|---|
 | [USCCB](https://bible.usccb.org) | Daily lectionary citations & liturgical day | Scraped, cached daily |
 | [bible-api.com](https://bible-api.com) | Full verse text (WEB translation) | Cached daily |
-| [Opus Dei](https://opusdei.org) | Gospel commentary (link-out) | Bot-protected; not scraped |
-| [Catholic Daily Reflections](https://catholic-daily-reflections.com) | Gospel commentary fallback | My Catholic Life! |
+| [Catholic Daily Reflections](https://catholic-daily-reflections.com) | Gospel commentary | My Catholic Life! |
 | [Lumen Impulse](https://github.com/michaelporwol/lumen-impulse) | Gospel commentary fallback | CC BY 4.0 — "Lumen Impulse — lumenexamen.com" |
 | [caminho-api](https://github.com/ElderFausto/caminho-api) | Daily point number from *The Way* | Point numbers only; text linked to escriva.org (English) |
 

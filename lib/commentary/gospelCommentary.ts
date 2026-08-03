@@ -3,7 +3,6 @@ import { fromIsoDate } from "../dates";
 import type { OnlineCommentary } from "../types";
 import { fetchLumenImpulse } from "./lumen";
 
-const OPUS_DEI_URL = "https://opusdei.org/en/section/gospel-commentary/";
 const REFLECTIONS_HOME = "https://catholic-daily-reflections.com";
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
@@ -27,30 +26,6 @@ function formatLongDate(dateIso: string): string {
     day: "numeric",
     year: "numeric",
   });
-}
-
-/**
- * opusdei.org sits behind Cloudflare bot-protection and returns a JS
- * challenge page (never the article) to automated requests, so this
- * currently always resolves to null. It's left in place so we start
- * pulling their commentary automatically the moment they allow it.
- */
-async function fetchOpusDeiCommentary(): Promise<OnlineCommentary | null> {
-  try {
-    const response = await fetch(OPUS_DEI_URL, {
-      headers: BROWSER_HEADERS,
-      next: { revalidate: 86_400, tags: ["commentary"] },
-    });
-    if (!response.ok) return null;
-
-    const html = await response.text();
-    if (html.includes("Just a moment") || html.includes("cf-chl")) return null;
-
-    // If Opus Dei ever stops challenging bots, article discovery goes here.
-    return null;
-  } catch {
-    return null;
-  }
 }
 
 async function fetchCatholicDailyReflection(dateIso: string): Promise<OnlineCommentary | null> {
@@ -119,16 +94,12 @@ async function fetchCatholicDailyReflection(dateIso: string): Promise<OnlineComm
 }
 
 /**
- * Looks for a Gospel commentary for the given date. Tries Opus Dei first,
- * then falls back through other credible, scrapeable/consumable Catholic
- * sources until one has content for this date.
+ * Looks for a Gospel commentary for the given date from global, English
+ * Catholic daily-reflection sources, falling back through each until one
+ * has content for this date. Refreshed daily alongside the readings.
  */
 export async function getOnlineGospelCommentary(
   dateIso: string
 ): Promise<OnlineCommentary | null> {
-  return (
-    (await fetchOpusDeiCommentary()) ??
-    (await fetchCatholicDailyReflection(dateIso)) ??
-    (await fetchLumenImpulse(dateIso))
-  );
+  return (await fetchCatholicDailyReflection(dateIso)) ?? (await fetchLumenImpulse(dateIso));
 }
