@@ -1,6 +1,7 @@
 import * as cheerio from "cheerio";
 import { fromIsoDate } from "../dates";
 import type { OnlineCommentary } from "../types";
+import { fetchLumenImpulse } from "./lumen";
 
 const OPUS_DEI_URL = "https://opusdei.org/en/section/gospel-commentary/";
 const REFLECTIONS_HOME = "https://catholic-daily-reflections.com";
@@ -118,11 +119,16 @@ async function fetchCatholicDailyReflection(dateIso: string): Promise<OnlineComm
 }
 
 /**
- * Looks for a Gospel commentary for the given date, preferring Opus Dei and
- * falling back to a credible, scrapeable Catholic source when unavailable.
+ * Looks for a Gospel commentary for the given date. Tries Opus Dei first,
+ * then falls back through other credible, scrapeable/consumable Catholic
+ * sources until one has content for this date.
  */
 export async function getOnlineGospelCommentary(
   dateIso: string
 ): Promise<OnlineCommentary | null> {
-  return (await fetchOpusDeiCommentary()) ?? (await fetchCatholicDailyReflection(dateIso));
+  return (
+    (await fetchOpusDeiCommentary()) ??
+    (await fetchCatholicDailyReflection(dateIso)) ??
+    (await fetchLumenImpulse(dateIso))
+  );
 }

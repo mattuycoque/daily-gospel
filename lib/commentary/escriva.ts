@@ -1,5 +1,6 @@
 import quotes from "@/data/escriva-quotes.json";
 import type { Commentary, EscrivaQuote } from "../types";
+import { getDailyWayPoint } from "./caminho";
 
 const dataset = quotes as EscrivaQuote[];
 
@@ -36,4 +37,20 @@ export function getCommentary(dateIso: string, gospelText: string): Commentary {
   const index = daysSinceEpoch(dateIso) % candidates.length;
 
   return { quote: candidates[index].quote };
+}
+
+/**
+ * Same as `getCommentary`, additionally enriched with a daily rotating point
+ * from "The Way" (backed by caminho-api's point-number data) for readers who
+ * want to explore beyond the curated local quote set.
+ */
+export async function getEnrichedCommentary(
+  dateIso: string,
+  gospelText: string
+): Promise<Commentary> {
+  const [commentary, wayPoint] = await Promise.all([
+    getCommentary(dateIso, gospelText),
+    getDailyWayPoint(dateIso),
+  ]);
+  return { ...commentary, wayPoint };
 }

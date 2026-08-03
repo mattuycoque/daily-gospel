@@ -32,10 +32,16 @@ export interface EscrivaQuote {
 
 export interface Commentary {
   quote: EscrivaQuote;
+  wayPoint?: WayPoint | null;
+}
+
+export interface WayPoint {
+  number: number;
+  url: string;
 }
 
 export interface OnlineCommentary {
-  source: "opusdei" | "catholic-daily-reflections";
+  source: "opusdei" | "catholic-daily-reflections" | "lumen-impulse";
   sourceName: string;
   title: string | null;
   excerpt: string;

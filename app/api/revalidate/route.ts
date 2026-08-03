@@ -13,5 +13,6 @@ export async function GET(request: Request) {
 
   revalidateTag("readings", "max");
   revalidateTag("commentary", "max");
+  revalidateTag("caminho", "max");
   return NextResponse.json({ revalidated: true, now: Date.now() });
 }

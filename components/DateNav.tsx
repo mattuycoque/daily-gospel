@@ -45,7 +45,7 @@ export function DateNav({
       <button
         type="button"
         onClick={() => go(prevDate)}
-        disabled={!canGoPrev}
+        disabled={!canGoPrev || isPending}
         aria-label="Previous day"
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent active:scale-95"
       >
@@ -72,7 +72,7 @@ export function DateNav({
       <button
         type="button"
         onClick={() => go(nextDate)}
-        disabled={!canGoNext}
+        disabled={!canGoNext || isPending}
         aria-label="Next day"
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent active:scale-95"
       >
