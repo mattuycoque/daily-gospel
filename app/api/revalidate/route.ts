@@ -1,0 +1,16 @@
+import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
+
+/**
+ * Hit daily by Vercel Cron to pre-warm the fetch cache for the boundary dates
+ * of the ±3 day window. Requires header `Authorization: Bearer <CRON_SECRET>`.
+ */
+export async function GET(request: Request) {
+  const authHeader = request.headers.get("authorization");
+  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  revalidateTag("readings", "max");
+  return NextResponse.json({ revalidated: true, now: Date.now() });
+}
