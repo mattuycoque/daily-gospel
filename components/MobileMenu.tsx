@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { FamilyPrayerSection } from "./FamilyPrayerSection";
+import Link from "next/link";
 
 const LIVE_FEATURES = [
   "Daily Mass readings (USCCB) — First Reading, Psalm, Gospel",
@@ -91,7 +91,20 @@ export function MobileMenu() {
 
               <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
               <MenuSection title="On the roadmap" items={ROADMAP_FEATURES} bullet="dot" />
-              <FamilyPrayerSection />
+
+              <div className="mt-6 border-t border-border pt-6">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted">
+                  Prayer for our family
+                </p>
+                <Link
+                  href="/family-prayer"
+                  onClick={() => setOpen(false)}
+                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface active:scale-95"
+                >
+                  <LockIcon className="h-4 w-4" />
+                  Open
+                </Link>
+              </div>
             </div>
           </div>,
           document.body
@@ -137,6 +150,20 @@ function MenuIcon({ className }: { className?: string }) {
         strokeWidth="1.8"
         strokeLinecap="round"
         d="M4 6h16M4 12h16M4 18h16"
+      />
+    </svg>
+  );
+}
+
+function LockIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        d="M8 11V7a4 4 0 0 1 8 0v4"
       />
     </svg>
   );
