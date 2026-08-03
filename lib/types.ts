@@ -41,7 +41,7 @@ export interface WayPoint {
 }
 
 export interface OnlineCommentary {
-  source: "catholic-daily-reflections" | "lumen-impulse";
+  source: "evangeli" | "catholic-daily-reflections" | "lumen-impulse";
   sourceName: string;
   title: string | null;
   excerpt: string;

@@ -1,6 +1,7 @@
 import * as cheerio from "cheerio";
 import { fromIsoDate } from "../dates";
 import type { OnlineCommentary } from "../types";
+import { fetchEvangeliReflection } from "./evangeli";
 import { fetchLumenImpulse } from "./lumen";
 
 const REFLECTIONS_HOME = "https://catholic-daily-reflections.com";
@@ -101,5 +102,9 @@ async function fetchCatholicDailyReflection(dateIso: string): Promise<OnlineComm
 export async function getOnlineGospelCommentary(
   dateIso: string
 ): Promise<OnlineCommentary | null> {
-  return (await fetchCatholicDailyReflection(dateIso)) ?? (await fetchLumenImpulse(dateIso));
+  return (
+    (await fetchEvangeliReflection(dateIso)) ??
+    (await fetchCatholicDailyReflection(dateIso)) ??
+    (await fetchLumenImpulse(dateIso))
+  );
 }

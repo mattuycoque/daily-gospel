@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 
 const LIVE_FEATURES = [
   "Daily Mass readings (USCCB) — First Reading, Psalm, Gospel",
-  "Gospel commentary from Global Catholic Daily reflections & Lumen Impulse",
+  "Gospel commentary from evangeli.net, Catholic Daily Reflections & Lumen Impulse",
   "A word from St. Josemaria Escriva, plus a daily point from The Way",
   "Feast day & liturgical calendar (Universal + Opus Dei)",
   "±5 day date navigation",
