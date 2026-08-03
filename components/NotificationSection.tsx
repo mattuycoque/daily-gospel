@@ -105,8 +105,6 @@ export function NotificationSection() {
     }
   }
 
-  if (status === "unsupported") return null;
-
   const isOn = status === "on";
   const isBusy = status === "loading" || status === "checking";
 
@@ -120,6 +118,7 @@ export function NotificationSection() {
           <p className="mt-1 text-sm text-foreground/90">
             Get today&apos;s word from St. Josemaria (The Way) each morning.
           </p>
+          <p className="mt-1 text-xs text-amber-500 dark:text-amber-400">Under development</p>
         </div>
         <button
           type="button"

@@ -87,7 +87,6 @@ export function MobileMenu() {
                 <RefreshButton />
               </div>
 
-              <NotificationSection />
               <AddToHomeScreenSection />
 
               <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
