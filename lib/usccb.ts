@@ -25,15 +25,23 @@ export interface UsccbPage {
 export async function fetchUsccbPage(dateIso: string): Promise<UsccbPage> {
   const dateParam = toUsccbDateParam(dateIso);
   const sourceUrl = `${USCCB_BASE}/${dateParam}.cfm`;
+  const headers = {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    Accept: "text/html,application/xhtml+xml",
+  };
 
-  const response = await fetch(sourceUrl, {
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      Accept: "text/html,application/xhtml+xml",
-    },
+  // A non-2xx response is still cached by Next's fetch cache for the full
+  // revalidate window (same as a successful one), so a single transient
+  // USCCB error/rate-limit can otherwise "stick" for 24h. Retry once,
+  // bypassing the cache entirely, before giving up.
+  let response = await fetch(sourceUrl, {
+    headers,
     next: { revalidate: 86_400, tags: ["readings"] },
   });
+  if (!response.ok) {
+    response = await fetch(sourceUrl, { headers, cache: "no-store" });
+  }
   if (!response.ok) {
     throw new Error(`USCCB request failed (${response.status}) for ${sourceUrl}`);
   }

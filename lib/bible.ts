@@ -35,9 +35,14 @@ export async function fetchVerseText(citation: string): Promise<string> {
   const normalized = normalizeCitation(citation);
   const url = `${BIBLE_API_BASE}/${encodeURIComponent(normalized)}?translation=web`;
 
-  const response = await fetch(url, {
+  // See lib/usccb.ts for why a failed response still gets retried outside
+  // the cache instead of just throwing straight away.
+  let response = await fetch(url, {
     next: { revalidate: 86_400, tags: ["readings"] },
   });
+  if (!response.ok) {
+    response = await fetch(url, { cache: "no-store" });
+  }
   if (!response.ok) {
     throw new Error(`bible-api.com request failed (${response.status}) for "${normalized}"`);
   }
