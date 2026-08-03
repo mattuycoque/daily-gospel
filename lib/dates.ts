@@ -2,6 +2,9 @@
 
 export const DATE_WINDOW_DAYS = 5;
 
+/** Reference timezone for server-side "today" fallbacks (Vercel functions default to UTC). */
+export const APP_TIME_ZONE = "Asia/Manila";
+
 /** YYYY-MM-DD, using local calendar date (no time/timezone component kept). */
 export type IsoDate = string;
 
@@ -10,6 +13,21 @@ export function toIsoDate(date: Date): IsoDate {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+/**
+ * Today's date in a specific IANA timezone, independent of the server's own
+ * clock/timezone setting (Vercel functions run in UTC regardless of the
+ * visitor's location).
+ */
+export function todayIsoInTimeZone(timeZone: string = APP_TIME_ZONE): IsoDate {
+  // en-CA locale formats as YYYY-MM-DD directly.
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 }
 
 export function fromIsoDate(iso: IsoDate): Date {

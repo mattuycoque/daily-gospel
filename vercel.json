@@ -1,7 +1,4 @@
 {
-  "env": {
-    "TZ": "Asia/Manila"
-  },
   "crons": [
     {
       "path": "/api/revalidate",

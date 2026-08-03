@@ -3,7 +3,7 @@ import { DateNav } from "@/components/DateNav";
 import { ReadingsView } from "@/components/ReadingsView";
 import { CommentaryCard } from "@/components/CommentaryCard";
 import { OpusDeiCommentaryCard } from "@/components/OpusDeiCommentaryCard";
-import { clampToWindow, isWithinWindow, toIsoDate } from "@/lib/dates";
+import { clampToWindow, isWithinWindow, todayIsoInTimeZone } from "@/lib/dates";
 import { getDailyReadings } from "@/lib/readings";
 import { getCommentary } from "@/lib/commentary/escriva";
 import { getOnlineGospelCommentary } from "@/lib/commentary/opusdei";
@@ -26,7 +26,7 @@ export default async function ReadingPage({
     notFound();
   }
 
-  const todayIso = toIsoDate(new Date());
+  const todayIso = todayIsoInTimeZone();
 
   if (!isWithinWindow(date, todayIso)) {
     redirect(`/reading/${clampToWindow(date, todayIso)}`);
