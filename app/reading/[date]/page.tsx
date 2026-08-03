@@ -2,9 +2,11 @@ import { notFound, redirect } from "next/navigation";
 import { DateNav } from "@/components/DateNav";
 import { ReadingsView } from "@/components/ReadingsView";
 import { CommentaryCard } from "@/components/CommentaryCard";
+import { OpusDeiCommentaryCard } from "@/components/OpusDeiCommentaryCard";
 import { clampToWindow, isWithinWindow, toIsoDate } from "@/lib/dates";
 import { getDailyReadings } from "@/lib/readings";
 import { getCommentary } from "@/lib/commentary/escriva";
+import { getOnlineGospelCommentary } from "@/lib/commentary/opusdei";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -30,7 +32,10 @@ export default async function ReadingPage({
     redirect(`/reading/${clampToWindow(date, todayIso)}`);
   }
 
-  const readings = await getDailyReadings(date);
+  const [readings, onlineCommentary] = await Promise.all([
+    getDailyReadings(date),
+    getOnlineGospelCommentary(date),
+  ]);
   const gospel = readings.readings.find((r) => r.kind === "gospel");
   const commentary = getCommentary(date, gospel?.text ?? "");
 
@@ -39,6 +44,7 @@ export default async function ReadingPage({
       <DateNav date={date} todayIso={todayIso} />
       <ReadingsView readings={readings} />
       <CommentaryCard commentary={commentary} />
+      <OpusDeiCommentaryCard commentary={onlineCommentary} />
     </>
   );
 }

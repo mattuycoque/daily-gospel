@@ -1,8 +1,11 @@
 {
+  "env": {
+    "TZ": "Asia/Manila"
+  },
   "crons": [
     {
       "path": "/api/revalidate",
-      "schedule": "5 0 * * *"
+      "schedule": "0 16 * * *"
     }
   ]
 }

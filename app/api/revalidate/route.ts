@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 
 /**
  * Hit daily by Vercel Cron to pre-warm the fetch cache for the boundary dates
- * of the ±3 day window. Requires header `Authorization: Bearer <CRON_SECRET>`.
+ * of the ±5 day window. Requires header `Authorization: Bearer <CRON_SECRET>`.
  */
 export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization");
@@ -12,5 +12,6 @@ export async function GET(request: Request) {
   }
 
   revalidateTag("readings", "max");
+  revalidateTag("commentary", "max");
   return NextResponse.json({ revalidated: true, now: Date.now() });
 }

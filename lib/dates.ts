@@ -1,6 +1,6 @@
-/** Today ±3 day rolling window logic for date navigation. */
+/** Today ±5 day rolling window logic for date navigation. */
 
-export const DATE_WINDOW_DAYS = 3;
+export const DATE_WINDOW_DAYS = 5;
 
 /** YYYY-MM-DD, using local calendar date (no time/timezone component kept). */
 export type IsoDate = string;

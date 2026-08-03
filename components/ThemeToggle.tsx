@@ -1,19 +1,37 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+
+function subscribeNoop() {
+  return () => {};
+}
+
+// Avoid a light/dark mismatch flash by only trusting the theme after mount.
+function useMounted(): boolean {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
+}
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useMounted();
+
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle dark mode"
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface active:scale-95"
+      aria-pressed={isDark}
+      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface active:scale-95"
     >
-      <SunIcon className="hidden h-5 w-5 dark:block" />
-      <MoonIcon className="block h-5 w-5 dark:hidden" />
+      {isDark ? <MoonIcon className="h-4 w-4" /> : <SunIcon className="h-4 w-4" />}
+      <span>{isDark ? "Dark" : "Light"}</span>
     </button>
   );
 }

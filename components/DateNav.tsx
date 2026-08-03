@@ -1,18 +1,29 @@
 "use client";
 
+import { useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { addDays, formatDisplayDate, isWithinWindow } from "@/lib/dates";
+import { addDays, formatDisplayDate, isWithinWindow, toIsoDate } from "@/lib/dates";
+
+function subscribeNoop() {
+  return () => {};
+}
 
 export function DateNav({
   date,
-  todayIso,
+  todayIso: serverTodayIso,
 }: {
   date: string;
   todayIso: string;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  // The server computes "today" in its own timezone; recompute it from the
+  // browser's clock once mounted so nav/highlighting matches the user's actual day.
+  const todayIso = useSyncExternalStore(
+    subscribeNoop,
+    () => toIsoDate(new Date()),
+    () => serverTodayIso
+  );
 
   const prevDate = addDays(date, -1);
   const nextDate = addDays(date, 1);

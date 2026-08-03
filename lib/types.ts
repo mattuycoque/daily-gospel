@@ -32,5 +32,12 @@ export interface EscrivaQuote {
 
 export interface Commentary {
   quote: EscrivaQuote;
-  moreUrl: string;
+}
+
+export interface OnlineCommentary {
+  source: "opusdei" | "catholic-daily-reflections";
+  sourceName: string;
+  title: string | null;
+  excerpt: string;
+  url: string;
 }

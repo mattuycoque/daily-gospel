@@ -10,14 +10,6 @@ export function CommentaryCard({ commentary }: { commentary: Commentary }) {
         &ldquo;{commentary.quote.text}&rdquo;
       </blockquote>
       <p className="mt-3 text-sm text-muted">— {commentary.quote.work}</p>
-      <a
-        href={commentary.moreUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-4 inline-block text-sm underline underline-offset-2 hover:text-foreground"
-      >
-        More reflections at opusdei.org
-      </a>
     </section>
   );
 }

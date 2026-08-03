@@ -17,7 +17,7 @@ offline experience, deployed on Vercel.
 - **Offline**: full PWA support (installable + cache last 7-day window)
 - **Hosting**: Vercel (serverless + Vercel Cron for daily pre-warm)
 - **Date navigation**: simple prev/next arrow buttons + date label (no swipe/strip),
-  range = today ±3 days (7 days total), disable arrows at boundary
+  range = today ±5 days (11 days total), disable arrows at boundary
 - **Fonts/colors**: fully modern sans-serif everywhere (Inter via `next/font/google`),
   minimal neutral palette (black/white/gray only, no accent color), dark/light toggle via
   `next-themes`, class strategy, persisted to localStorage
@@ -60,18 +60,18 @@ offline experience, deployed on Vercel.
 - `app/layout.tsx` — root layout, ThemeProvider, Inter font
 - `app/manifest.ts` — PWA manifest (Next.js native manifest route)
 - `app/reading/[date]/page.tsx` — main page, date = `YYYY-MM-DD`, validates within
-  today±3, server component fetches data
+  today±5, server component fetches data
 - `app/page.tsx` — redirects to `/reading/{today}` (client-computed local date)
 - `app/api/revalidate/route.ts` — secret-protected endpoint hit by Vercel Cron daily to
   pre-warm/revalidate cache
-- `lib/dates.ts` — today±3 window calc, boundary clamping, formatting
+- `lib/dates.ts` — today±5 window calc, boundary clamping, formatting
 - `lib/usccb.ts` — fetch + parse (cheerio) USCCB page for a date: liturgical day title +
   Scripture citations only, Next fetch cache w/ tag per date, `revalidate: 86400`
 - `lib/bible.ts` — fetch client for bible-api.com (WEB translation) given a citation
   string, typed response, cached alongside the citation
 - `lib/commentary/escriva.ts` + `data/escriva-quotes.json` — curated dataset, matched by
   liturgical season/weekday/theme to the day's Gospel, deterministic per date
-- `components/DateNav.tsx` (client) — prev/next buttons, disabled at ±3 boundary, subtle
+- `components/DateNav.tsx` (client) — prev/next buttons, disabled at ±5 boundary, subtle
   transition on change
 - `components/ReadingsView.tsx` — collapsible 1st reading/Psalm/2nd reading, Gospel
   highlighted/larger
@@ -101,7 +101,7 @@ offline experience, deployed on Vercel.
 
 ### Phase 2: Data layer (parallel with Phase 3 UI shell)
 
-6. Implement `lib/dates.ts` (±3 day window + clamping).
+6. Implement `lib/dates.ts` (±5 day window + clamping).
 7. Implement `lib/usccb.ts` (citation scraper) + `lib/bible.ts` (WEB text fetch) client +
    types, with Next fetch cache/tags.
 8. Implement `lib/commentary/escriva.ts` + `data/escriva-quotes.json`, deterministic

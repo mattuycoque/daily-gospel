@@ -1,17 +1,12 @@
 import quotes from "@/data/escriva-quotes.json";
 import type { Commentary, EscrivaQuote } from "../types";
 
-const OPUS_DEI_GOSPEL_COMMENTARY_URL =
-  "https://opusdei.org/en/section/gospel-commentary/";
-
 const dataset = quotes as EscrivaQuote[];
 
-function hashString(input: string): number {
-  let hash = 0;
-  for (let i = 0; i < input.length; i++) {
-    hash = (hash * 31 + input.charCodeAt(i)) | 0;
-  }
-  return Math.abs(hash);
+/** Whole calendar days since a fixed epoch, used for a stable day-to-day rotation. */
+function daysSinceEpoch(dateIso: string): number {
+  const [year, month, day] = dateIso.split("-").map(Number);
+  return Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
 }
 
 function scoreQuote(quote: EscrivaQuote, gospelText: string): number {
@@ -23,8 +18,10 @@ function scoreQuote(quote: EscrivaQuote, gospelText: string): number {
 }
 
 /**
- * Picks the Escriva quote whose themes best match the day's Gospel text,
- * falling back to a deterministic (stable per-date) rotation when no theme matches.
+ * Picks the Escriva quote whose themes best match the day's Gospel text. Among
+ * equally-relevant candidates, rotates through them round-robin by day count so
+ * consecutive days don't repeat a quote until the whole matching set has been used
+ * (falls back to a deterministic rotation over the full dataset when no theme matches).
  */
 export function getCommentary(dateIso: string, gospelText: string): Commentary {
   const scored = dataset.map((quote) => ({
@@ -36,10 +33,7 @@ export function getCommentary(dateIso: string, gospelText: string): Commentary {
   const candidates =
     bestScore > 0 ? scored.filter((entry) => entry.score === bestScore) : scored;
 
-  const index = hashString(dateIso) % candidates.length;
+  const index = daysSinceEpoch(dateIso) % candidates.length;
 
-  return {
-    quote: candidates[index].quote,
-    moreUrl: OPUS_DEI_GOSPEL_COMMENTARY_URL,
-  };
+  return { quote: candidates[index].quote };
 }
