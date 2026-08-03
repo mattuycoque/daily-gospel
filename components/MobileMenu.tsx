@@ -9,7 +9,7 @@ const LIVE_FEATURES = [
   "Gospel commentary from evangeli.net, Catholic Daily Reflections & Lumen Impulse",
   "A word from St. Josemaria Escriva, plus a daily point from The Way",
   "Feast day & liturgical calendar (Universal + Opus Dei)",
-  "±5 day date navigation",
+  "Date navigation (yesterday through +5 days)",
   "Light/Dark theme toggle",
   "Installable, offline-ready PWA",
 ];

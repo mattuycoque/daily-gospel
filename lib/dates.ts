@@ -1,6 +1,7 @@
-/** Today ±5 day rolling window logic for date navigation. */
+/** Rolling window for date navigation: 1 day back, 5 days ahead of today. */
 
-export const DATE_WINDOW_DAYS = 5;
+export const DATE_WINDOW_DAYS_PAST = 1;
+export const DATE_WINDOW_DAYS_FUTURE = 5;
 
 /** Reference timezone for server-side "today" fallbacks (Vercel functions default to UTC). */
 export const APP_TIME_ZONE = "Asia/Manila";
@@ -44,12 +45,12 @@ export function addDays(iso: IsoDate, amount: number): IsoDate {
 export function isWithinWindow(iso: IsoDate, todayIso: IsoDate): boolean {
   const diffMs = fromIsoDate(iso).getTime() - fromIsoDate(todayIso).getTime();
   const diffDays = Math.round(diffMs / 86_400_000);
-  return diffDays >= -DATE_WINDOW_DAYS && diffDays <= DATE_WINDOW_DAYS;
+  return diffDays >= -DATE_WINDOW_DAYS_PAST && diffDays <= DATE_WINDOW_DAYS_FUTURE;
 }
 
 export function clampToWindow(iso: IsoDate, todayIso: IsoDate): IsoDate {
-  const minDate = addDays(todayIso, -DATE_WINDOW_DAYS);
-  const maxDate = addDays(todayIso, DATE_WINDOW_DAYS);
+  const minDate = addDays(todayIso, -DATE_WINDOW_DAYS_PAST);
+  const maxDate = addDays(todayIso, DATE_WINDOW_DAYS_FUTURE);
   if (iso < minDate) return minDate;
   if (iso > maxDate) return maxDate;
   return iso;

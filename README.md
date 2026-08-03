@@ -8,8 +8,8 @@ Gospel — with commentary, built with Next.js and deployed on Vercel.
 
 - **Daily Mass readings** — scraped live from [USCCB](https://bible.usccb.org),
   with full verse text from [bible-api.com](https://bible-api.com) (WEB translation)
-- **±5 day date navigation** — browse the readings for any day in a rolling
-  window around today, with prev/next arrows disabled at the boundary
+- **Date navigation** — browse the readings from yesterday through 5 days
+  ahead, with prev/next arrows disabled at the boundary
 - **Liturgical calendar** — universal feast/rank parsing plus an Opus Dei
   calendar overlay for its own proper feast days
 - **Gospel commentary**, sourced live from global English Catholic daily-reflection
