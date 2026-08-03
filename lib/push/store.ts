@@ -1,4 +1,5 @@
 import { put, list } from "@vercel/blob";
+import { unstable_noStore as noStore } from "next/cache";
 
 const PATHNAME = "push-subscriptions.json";
 
@@ -8,12 +9,17 @@ export interface StoredSubscription {
 }
 
 async function readAll(): Promise<StoredSubscription[]> {
+  // @vercel/blob's list()/fetch calls don't set their own cache options, so
+  // Next.js can otherwise cache them across warm serverless invocations —
+  // this opts the whole call out of that.
+  noStore();
+
   const { blobs } = await list({ prefix: PATHNAME });
   const blob = blobs.find((b) => b.pathname === PATHNAME);
   if (!blob) return [];
 
-  // Vercel's CDN caches blob downloads even for private stores (observed
-  // ~1 minute of staleness); a unique query param busts that per read.
+  // Vercel's CDN also caches blob downloads for private stores; a unique
+  // query param busts that per read.
   const bustedUrl = `${blob.downloadUrl}&v=${Date.now()}`;
   const response = await fetch(bustedUrl, {
     headers: { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` },
@@ -30,6 +36,7 @@ async function readAll(): Promise<StoredSubscription[]> {
 }
 
 async function writeAll(subscriptions: StoredSubscription[]): Promise<void> {
+  noStore();
   await put(PATHNAME, JSON.stringify(subscriptions), {
     access: "private",
     contentType: "application/json",
