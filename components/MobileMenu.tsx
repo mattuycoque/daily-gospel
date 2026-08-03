@@ -87,10 +87,10 @@ export function MobileMenu() {
                 <RefreshButton />
               </div>
 
-              <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
-
-              <AddToHomeScreenSection />
               <NotificationSection />
+              <AddToHomeScreenSection />
+
+              <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
 
               <div className="mt-6 border-t border-border pt-6">
                 <p className="text-xs font-medium uppercase tracking-wide text-muted">
@@ -123,7 +123,7 @@ function MenuSection({
   bullet: "check" | "dot";
 }) {
   return (
-    <div className="mt-6">
+    <div className="mt-6 border-t border-border pt-6">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{title}</p>
       <ul className="mt-3 flex flex-col gap-2.5">
         {items.map((item) => (
