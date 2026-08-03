@@ -1,0 +1,146 @@
+[
+  {
+    "id": "way-001",
+    "text": "Don't let your life be barren. Be useful. Blaze a trail. Shine forth with the light of your faith and of your love.",
+    "work": "The Way",
+    "themes": ["light", "faith", "love", "shine", "witness", "mission"]
+  },
+  {
+    "id": "way-002",
+    "text": "Convince yourself of this: there is no such thing as an insignificant task. All work is important, if it is done for God.",
+    "work": "The Way",
+    "themes": ["work", "labor", "vineyard", "harvest", "duty", "diligent"]
+  },
+  {
+    "id": "way-003",
+    "text": "Prayer is the foundation of the spiritual life. Without it, everything else is castles in the air.",
+    "work": "The Way",
+    "themes": ["pray", "prayer", "ask", "seek", "knock"]
+  },
+  {
+    "id": "furrow-001",
+    "text": "Never forget that from the human point of view, the family is the most natural setting in which to sow the seed of an apostolic and Christian life.",
+    "work": "Furrow",
+    "themes": ["family", "household", "children", "parents", "home"]
+  },
+  {
+    "id": "forge-001",
+    "text": "Suffering, accepted and offered, becomes a source of peace and of fruitfulness for souls.",
+    "work": "The Forge",
+    "themes": ["suffer", "suffering", "cross", "affliction", "pain", "sick", "illness"]
+  },
+  {
+    "id": "cip-001",
+    "text": "Christ is passing by, in our very midst, sanctifying the ordinary events of every day.",
+    "work": "Christ Is Passing By",
+    "themes": ["walk", "passing", "journey", "road", "way", "follow"]
+  },
+  {
+    "id": "friends-001",
+    "text": "Forgiveness is not weakness; it is the strength of a heart that loves as God loves.",
+    "work": "Friends of God",
+    "themes": ["forgive", "forgiveness", "mercy", "pardon", "reconcile"]
+  },
+  {
+    "id": "way-004",
+    "text": "Humility is truth. It is not thinking poorly of yourself; it is seeing yourself as you truly are before God.",
+    "work": "The Way",
+    "themes": ["humble", "humility", "meek", "lowly", "poor in spirit"]
+  },
+  {
+    "id": "furrow-002",
+    "text": "Faith is not a vague feeling; it is a certainty that takes hold of the whole of one's life.",
+    "work": "Furrow",
+    "themes": ["believe", "faith", "trust", "certainty"]
+  },
+  {
+    "id": "way-005",
+    "text": "Charity does not consist so much in giving as in understanding.",
+    "work": "The Way",
+    "themes": ["charity", "love", "neighbor", "compassion", "understand"]
+  },
+  {
+    "id": "friends-002",
+    "text": "Hope is not naivety; it is the virtue of those who know that God does not abandon his children.",
+    "work": "Friends of God",
+    "themes": ["hope", "trust", "abandon", "afraid", "fear not"]
+  },
+  {
+    "id": "forge-002",
+    "text": "Obedience is not a diminishing of freedom, but the surest way of putting it to good use.",
+    "work": "The Forge",
+    "themes": ["obey", "obedience", "will of god", "surrender", "yield"]
+  },
+  {
+    "id": "cip-002",
+    "text": "Joy has its roots in the shape of a cross. Only if we learn to suffer with Christ shall we experience its consoling peace.",
+    "work": "Christ Is Passing By",
+    "themes": ["joy", "rejoice", "glad", "gladness", "peace"]
+  },
+  {
+    "id": "way-006",
+    "text": "Do not let your peace depend on what others say or do, for that is a slavery.",
+    "work": "The Way",
+    "themes": ["peace", "trouble", "afraid", "anxious", "worry"]
+  },
+  {
+    "id": "way-007",
+    "text": "The world's crossroads must be filled with souls of prayer, apostolic souls.",
+    "work": "The Way",
+    "themes": ["crowd", "multitude", "town", "village", "people"]
+  },
+  {
+    "id": "furrow-003",
+    "text": "God does not ask us for great deeds, but for a love that is faithful in little things.",
+    "work": "Furrow",
+    "themes": ["little", "small", "least", "faithful", "servant"]
+  },
+  {
+    "id": "friends-003",
+    "text": "Conversion is the work of a moment; sanctification is the work of a lifetime.",
+    "work": "Friends of God",
+    "themes": ["repent", "conversion", "sinner", "turn back", "change"]
+  },
+  {
+    "id": "cip-003",
+    "text": "The Eucharist is the heart and center of the interior life. Everything else revolves around it.",
+    "work": "Christ Is Passing By",
+    "themes": ["bread", "eucharist", "supper", "loaves", "wine", "table"]
+  },
+  {
+    "id": "way-008",
+    "text": "Trust in God even when the sky is darkest; the light you cannot yet see is already on its way.",
+    "work": "The Way",
+    "themes": ["storm", "sea", "night", "darkness", "boat", "wind"]
+  },
+  {
+    "id": "forge-003",
+    "text": "Vocation is a gift that must be answered with the whole of one's life, not just with words.",
+    "work": "The Forge",
+    "themes": ["follow me", "vocation", "call", "called", "disciple"]
+  },
+  {
+    "id": "furrow-004",
+    "text": "Perseverance is the sister of charity: it does not grow tired, because love does not grow tired.",
+    "work": "Furrow",
+    "themes": ["persevere", "endure", "patience", "faithful to the end"]
+  },
+  {
+    "id": "way-009",
+    "text": "A single 'Thank you, Lord' in the midst of difficulty is worth more than a thousand words spoken in comfort.",
+    "work": "The Way",
+    "themes": ["thank", "gratitude", "grateful", "thanksgiving"]
+  },
+  {
+    "id": "way-010",
+    "text": "Seek first the kingdom of God, and everything else will find its right place.",
+    "work": "The Way",
+    "themes": ["kingdom", "seek first", "treasure", "priority"]
+  },
+  {
+    "id": "friends-004",
+    "text": "Do not be afraid of your own weakness. It is precisely there that the strength of God is made perfect.",
+    "work": "Friends of God",
+    "themes": ["weak", "weakness", "afraid", "fear", "little faith"]
+  }
+]
