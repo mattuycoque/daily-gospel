@@ -7,7 +7,7 @@ export default function ReadingLayout({ children }: { children: React.ReactNode 
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background/95 px-4 py-3 backdrop-blur pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex items-center gap-2">
           <MobileMenu />
-          <h1 className="text-base font-semibold tracking-tight">Daily Gospel</h1>
+          <h1 className="text-base font-semibold tracking-tight">Our Daily Readings</h1>
         </div>
         <ThemeToggle />
       </header>

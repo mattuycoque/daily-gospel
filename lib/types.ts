@@ -21,6 +21,8 @@ export interface DailyReadings {
   lectionary: string | null;
   readings: ReadingWithText[];
   sourceUrl: string;
+  /** "backup" when USCCB was unreachable and evangeli.net was used instead. */
+  source?: "primary" | "backup";
 }
 
 export interface EscrivaQuote {

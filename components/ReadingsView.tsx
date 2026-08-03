@@ -41,6 +41,11 @@ export function ReadingsView({ readings }: { readings: DailyReadings }) {
             Opus Dei calendar: {opusDeiFeast.rank} of {opusDeiFeast.name}
           </p>
         )}
+        {readings.source === "backup" && (
+          <p className="mt-2 text-xs text-muted">
+            USCCB is unavailable right now — showing readings from a backup source.
+          </p>
+        )}
       </header>
 
       {collapsible.length > 0 && (

@@ -3,6 +3,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { RefreshButton } from "./RefreshButton";
+import { NotificationSection } from "./NotificationSection";
+import { AddToHomeScreenSection } from "./AddToHomeScreenSection";
 
 const LIVE_FEATURES = [
   "Daily Mass readings (USCCB) — First Reading, Psalm, Gospel",
@@ -12,15 +15,6 @@ const LIVE_FEATURES = [
   "Date navigation (yesterday through +5 days)",
   "Light/Dark theme toggle",
   "Installable, offline-ready PWA",
-];
-
-const ROADMAP_FEATURES = [
-  "Liturgy of the Hours",
-  "Saint of the Day",
-  "Catholic prayer library",
-  "Catechism lookup",
-  "Rosary companion",
-  "Multilingual readings",
 ];
 
 function subscribeNoop() {
@@ -89,8 +83,14 @@ export function MobileMenu() {
                 </button>
               </div>
 
+              <div className="mt-6">
+                <RefreshButton />
+              </div>
+
               <MenuSection title="Live now" items={LIVE_FEATURES} bullet="check" />
-              <MenuSection title="On the roadmap" items={ROADMAP_FEATURES} bullet="dot" />
+
+              <AddToHomeScreenSection />
+              <NotificationSection />
 
               <div className="mt-6 border-t border-border pt-6">
                 <p className="text-xs font-medium uppercase tracking-wide text-muted">

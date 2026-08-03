@@ -11,14 +11,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Daily Gospel",
+  title: "Our Daily Readings",
   description:
     "Today's Gospel and Mass readings with a daily reflection from St. Josemaria Escriva.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Daily Gospel",
+    title: "Our Daily Readings",
   },
 };
 

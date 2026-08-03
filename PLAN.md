@@ -1,4 +1,4 @@
-# Plan: Daily Gospel + St. Josemaria Commentary PWA
+# Plan: Our Daily Readings + St. Josemaria Commentary PWA
 
 A mobile-optimized Next.js PWA showing full daily Mass readings (Gospel highlighted,
 citations from USCCB, text from the public-domain WEB translation) with a curated St.

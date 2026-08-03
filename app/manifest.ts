@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Daily Gospel",
-    short_name: "Daily Gospel",
+    name: "Our Daily Readings",
+    short_name: "Daily Readings",
     description:
       "Today's Gospel and Mass readings with a daily reflection from St. Josemaria Escriva.",
     start_url: "/",
