@@ -28,11 +28,6 @@ export function CollapsibleReading({
         <span>
           <span className="block text-sm font-medium">{label}</span>
           <span className="block text-xs text-muted">{citation}</span>
-          {response && (
-            <span className="mt-1 block text-sm italic text-foreground/90">
-              “{response}”
-            </span>
-          )}
         </span>
         <ChevronDownIcon
           className={`h-4 w-4 shrink-0 text-muted transition-transform motion-reduce:transition-none ${
@@ -47,6 +42,11 @@ export function CollapsibleReading({
         }`}
       >
         <div className="overflow-hidden">
+          {response && (
+            <p className="mt-2 text-[0.95rem] font-medium italic text-foreground">
+              “{response}”
+            </p>
+          )}
           <p className="mt-2 whitespace-pre-line text-[0.95rem] leading-relaxed text-foreground/90">
             {text}
           </p>

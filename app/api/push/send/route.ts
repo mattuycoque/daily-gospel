@@ -3,6 +3,7 @@ import webpush from "web-push";
 import { todayIsoInTimeZone } from "@/lib/dates";
 import { getEnrichedCommentary } from "@/lib/commentary/escriva";
 import { getAllSubscriptions, removeSubscription } from "@/lib/push/store";
+import { safeEqual } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!safeEqual(authHeader ?? "", `Bearer ${process.env.CRON_SECRET}`)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

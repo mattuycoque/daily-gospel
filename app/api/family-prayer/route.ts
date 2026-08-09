@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeEqual } from "@/lib/auth";
 
 // Not cached — every request must re-check the password server-side.
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  if (typeof password !== "string" || password !== expectedPassword) {
+  if (typeof password !== "string" || !safeEqual(password, expectedPassword)) {
     return NextResponse.json({ error: "Incorrect password" }, { status: 401 });
   }
 
