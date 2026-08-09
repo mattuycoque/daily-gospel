@@ -4,7 +4,6 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { RefreshButton } from "./RefreshButton";
-import { NotificationSection } from "./NotificationSection";
 import { AddToHomeScreenSection } from "./AddToHomeScreenSection";
 
 const LIVE_FEATURES = [
