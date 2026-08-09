@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import webpush from "web-push";
 import { todayIsoInTimeZone } from "@/lib/dates";
-import { getDailyReadings } from "@/lib/readings";
 import { getEnrichedCommentary } from "@/lib/commentary/escriva";
 import { getAllSubscriptions, removeSubscription } from "@/lib/push/store";
 
@@ -31,9 +30,7 @@ export async function GET(request: Request) {
   }
 
   const dateIso = todayIsoInTimeZone();
-  const readings = await getDailyReadings(dateIso);
-  const gospel = readings.readings.find((r) => r.kind === "gospel");
-  const commentary = await getEnrichedCommentary(dateIso, gospel?.text ?? "");
+  const commentary = await getEnrichedCommentary(dateIso);
 
   const payload = JSON.stringify({
     title: "A word from St. Josemaria",
