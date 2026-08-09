@@ -63,9 +63,20 @@ export async function fetchUsccbPage(dateIso: string): Promise<UsccbPage> {
       .replace(/\s+/g, " ")
       .trim();
     const kind = kindFromLabel(label);
-    if (kind && citation) {
-      citations.push({ kind, label, citation });
+    if (!kind || !citation) return;
+
+    if (kind === "psalm") {
+      // The refrain's own verse reference (e.g. "R. (8)", "R. (1a)", "R.
+      // (8bc)") is printed ahead of the sung response text in the psalm's
+      // body; only the verse number itself is reused (fetched separately,
+      // in the public-domain translation) — not USCCB's licensed wording.
+      const bodyText = $(el).find(".content-body").first().text();
+      const responseMatch = bodyText.match(/R\.\s*\(([^)]+)\)/);
+      citations.push({ kind, label, citation, responseRef: responseMatch?.[1] });
+      return;
     }
+
+    citations.push({ kind, label, citation });
   });
 
   if (!liturgicalDay || citations.length === 0) {

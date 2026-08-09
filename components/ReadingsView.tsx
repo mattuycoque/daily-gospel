@@ -56,6 +56,7 @@ export function ReadingsView({ readings }: { readings: DailyReadings }) {
               label={LABELS[reading.kind]}
               citation={reading.citation}
               text={reading.text}
+              response={reading.response}
             />
           ))}
         </div>

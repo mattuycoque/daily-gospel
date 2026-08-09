@@ -6,10 +6,12 @@ export function CollapsibleReading({
   label,
   citation,
   text,
+  response,
 }: {
   label: string;
   citation: string;
   text: string;
+  response?: string;
 }) {
   const [open, setOpen] = useState(false);
   const contentId = useId();
@@ -26,6 +28,11 @@ export function CollapsibleReading({
         <span>
           <span className="block text-sm font-medium">{label}</span>
           <span className="block text-xs text-muted">{citation}</span>
+          {response && (
+            <span className="mt-1 block text-sm italic text-foreground/90">
+              “{response}”
+            </span>
+          )}
         </span>
         <ChevronDownIcon
           className={`h-4 w-4 shrink-0 text-muted transition-transform motion-reduce:transition-none ${

@@ -50,11 +50,15 @@ export async function fetchBackupReadings(dateIso: string): Promise<DailyReading
     const psalmNumber = text(".salm_verscicle").replace(/\D/g, "");
     const psalmVerses = text(".salm_text");
     if (psalmVerses) {
+      // Strip evangeli.net's own "R/." refrain marker — the app renders its
+      // own quote styling around the response text.
+      const response = text(".salm_response").replace(/^[R℟][./]*\s*/i, "").trim();
       readings.push({
         kind: "psalm",
         label: "Responsorial Psalm",
         citation: psalmNumber ? `Psalm ${psalmNumber}` : "Responsorial Psalm",
-        text: [text(".salm_response"), psalmVerses].filter(Boolean).join("\n\n"),
+        text: psalmVerses,
+        response: response || undefined,
       });
     }
 

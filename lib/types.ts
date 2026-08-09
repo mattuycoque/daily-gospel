@@ -9,10 +9,14 @@ export interface ReadingCitation {
   kind: ReadingKind;
   label: string;
   citation: string;
+  /** Psalm-only: the verse reference (e.g. "8", "1a") used as the sung response/refrain. */
+  responseRef?: string;
 }
 
 export interface ReadingWithText extends ReadingCitation {
   text: string;
+  /** Psalm-only: the one-line sung response/refrain, shown ahead of the full text. */
+  response?: string;
 }
 
 export interface DailyReadings {

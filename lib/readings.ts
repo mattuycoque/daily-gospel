@@ -23,8 +23,11 @@ async function fillUnavailableFromBackup(
   const presentKinds = new Set(readings.map((reading) => reading.kind));
   const hasUnavailableText = readings.some((reading) => reading.text === UNAVAILABLE_TEXT);
   const missingExpectedKind = ALWAYS_EXPECTED_KINDS.some((kind) => !presentKinds.has(kind));
+  const missingPsalmResponse = readings.some(
+    (reading) => reading.kind === "psalm" && !reading.response
+  );
 
-  if (!hasUnavailableText && !missingExpectedKind) {
+  if (!hasUnavailableText && !missingExpectedKind && !missingPsalmResponse) {
     return readings;
   }
 
@@ -34,9 +37,14 @@ async function fillUnavailableFromBackup(
   const backupByKind = new Map(backup.readings.map((reading) => [reading.kind, reading]));
 
   const patched = readings.map((reading) => {
-    if (reading.text !== UNAVAILABLE_TEXT) return reading;
     const match = backupByKind.get(reading.kind);
-    return match ? { ...reading, text: match.text } : reading;
+    if (reading.text === UNAVAILABLE_TEXT) {
+      return match ? { ...reading, text: match.text, response: reading.response ?? match.response } : reading;
+    }
+    if (reading.kind === "psalm" && !reading.response && match?.response) {
+      return { ...reading, response: match.response };
+    }
+    return reading;
   });
 
   // Backfill any reading kind USCCB's page didn't surface at all (e.g. a

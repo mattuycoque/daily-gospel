@@ -87,6 +87,23 @@ export async function fetchVerseText(citation: string): Promise<string> {
   return combined.replace(/\n{3,}/g, "\n\n");
 }
 
+/**
+ * Resolves the psalm's sung response/refrain to its own verse text (e.g.
+ * ref "8bc" of citation "Psalm 85:9, 10, 11-12, 13-14" -> "Psalm 85:8"),
+ * in the same public-domain translation as the rest of the reading —
+ * rather than reusing USCCB's own licensed refrain wording.
+ */
+async function fetchResponseText(citation: string, responseRef: string): Promise<string | null> {
+  const normalized = normalizeCitation(citation);
+  const match = normalized.match(/^(.*\d)\s*:/);
+  if (!match) return null;
+
+  const verse = responseRef.replace(/[a-z]+$/i, "").trim();
+  if (!verse) return null;
+
+  return fetchSegmentText(`${match[1]}:${verse}`);
+}
+
 export async function attachVerseText(
   citations: ReadingCitation[]
 ): Promise<ReadingWithText[]> {
@@ -94,7 +111,10 @@ export async function attachVerseText(
     citations.map(async (citation) => {
       try {
         const text = await fetchVerseText(citation.citation);
-        return { ...citation, text };
+        const response = citation.responseRef
+          ? (await fetchResponseText(citation.citation, citation.responseRef)) ?? undefined
+          : undefined;
+        return { ...citation, text, response };
       } catch {
         return { ...citation, text: UNAVAILABLE_TEXT };
       }
