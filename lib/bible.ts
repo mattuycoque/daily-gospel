@@ -31,60 +31,28 @@ interface BibleApiResponse {
   translation_name: string;
 }
 
-/**
- * bible-api.com only accepts a single reference/range per request (e.g.
- * "Psalm 85:9-13"), but lectionary psalm citations list several disjoint
- * verse groups under one chapter (e.g. "Psalm 85:9, 10, 11-12, 13-14").
- * Splits those into one segment per group, reusing the leading "book
- * chapter" prefix for each.
- */
-function expandCitationSegments(citation: string): string[] {
-  const match = citation.match(/^(.*\d)\s*:\s*(.+)$/);
-  if (!match) return [citation];
-  const [, reference, verseList] = match;
-  if (!verseList.includes(",")) return [citation];
-  return verseList.split(",").map((part) => `${reference}:${part.trim()}`);
-}
-
-async function fetchSegmentText(segment: string): Promise<string | null> {
-  try {
-    const url = `${BIBLE_API_BASE}/${encodeURIComponent(segment)}?translation=web`;
-
-    // See lib/usccb.ts for why a failed response still gets retried outside
-    // the cache instead of just throwing straight away.
-    let response = await fetch(url, {
-      next: { revalidate: 86_400, tags: ["readings"] },
-    });
-    if (!response.ok) {
-      response = await fetch(url, { cache: "no-store" });
-    }
-    if (!response.ok) return null;
-
-    const data = (await response.json()) as BibleApiResponse;
-    return data.text?.trim() || null;
-  } catch {
-    return null;
-  }
-}
-
-export const UNAVAILABLE_TEXT = "Reading text unavailable right now. Please try again later.";
-
 export async function fetchVerseText(citation: string): Promise<string> {
   const normalized = normalizeCitation(citation);
-  const segments = expandCitationSegments(normalized);
+  const url = `${BIBLE_API_BASE}/${encodeURIComponent(normalized)}?translation=web`;
 
-  // NAB (USCCB) and WEB (bible-api.com) sometimes number psalm verses
-  // differently, so an individual segment (e.g. a trailing "13-14") can
-  // 404 even though the citation is valid — skip just that segment rather
-  // than failing the whole reading, and only give up if none resolved.
-  const texts = await Promise.all(segments.map(fetchSegmentText));
-  const combined = texts.filter((text): text is string => Boolean(text)).join("\n\n");
+  // See lib/usccb.ts for why a failed response still gets retried outside
+  // the cache instead of just throwing straight away.
+  let response = await fetch(url, {
+    next: { revalidate: 86_400, tags: ["readings"] },
+  });
+  if (!response.ok) {
+    response = await fetch(url, { cache: "no-store" });
+  }
+  if (!response.ok) {
+    throw new Error(`bible-api.com request failed (${response.status}) for "${normalized}"`);
+  }
 
-  if (!combined) {
+  const data = (await response.json()) as BibleApiResponse;
+  if (!data.text || !data.text.trim()) {
     throw new Error(`bible-api.com returned no text for "${normalized}"`);
   }
 
-  return combined.replace(/\n{3,}/g, "\n\n");
+  return data.text.trim().replace(/\n{2,}/g, "\n\n");
 }
 
 export async function attachVerseText(
@@ -96,7 +64,10 @@ export async function attachVerseText(
         const text = await fetchVerseText(citation.citation);
         return { ...citation, text };
       } catch {
-        return { ...citation, text: UNAVAILABLE_TEXT };
+        return {
+          ...citation,
+          text: "Reading text unavailable right now. Please try again later.",
+        };
       }
     })
   );

@@ -32,11 +32,12 @@ export default async function ReadingPage({
     redirect(`/reading/${clampToWindow(date, todayIso)}`);
   }
 
-  const [readings, onlineCommentary, commentary] = await Promise.all([
+  const [readings, onlineCommentary] = await Promise.all([
     getDailyReadings(date),
     getOnlineGospelCommentary(date),
-    getEnrichedCommentary(date),
   ]);
+  const gospel = readings.readings.find((r) => r.kind === "gospel");
+  const commentary = await getEnrichedCommentary(date, gospel?.text ?? "");
 
   return (
     <>

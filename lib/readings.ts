@@ -1,41 +1,12 @@
 import { fetchUsccbPage } from "./usccb";
-import { attachVerseText, UNAVAILABLE_TEXT } from "./bible";
+import { attachVerseText } from "./bible";
 import { fetchBackupReadings } from "./backupReadings";
-import type { DailyReadings, ReadingWithText } from "./types";
-
-/**
- * bible-api.com can fail for an individual reading (most often the
- * Responsorial Psalm, whose NAB/WEB verse numbering sometimes doesn't line
- * up) even when the USCCB citation page itself loaded fine. Rather than
- * showing "unavailable" for just that reading, fill it in from evangeli.net
- * (already used as the whole-page backup source below).
- */
-async function fillUnavailableFromBackup(
-  readings: ReadingWithText[],
-  dateIso: string
-): Promise<ReadingWithText[]> {
-  if (!readings.some((reading) => reading.text === UNAVAILABLE_TEXT)) {
-    return readings;
-  }
-
-  const backup = await fetchBackupReadings(dateIso);
-  if (!backup) return readings;
-
-  const backupByKind = new Map(backup.readings.map((reading) => [reading.kind, reading]));
-  return readings.map((reading) => {
-    if (reading.text !== UNAVAILABLE_TEXT) return reading;
-    const match = backupByKind.get(reading.kind);
-    return match ? { ...reading, text: match.text } : reading;
-  });
-}
+import type { DailyReadings } from "./types";
 
 export async function getDailyReadings(dateIso: string): Promise<DailyReadings> {
   try {
     const page = await fetchUsccbPage(dateIso);
-    const readings = await fillUnavailableFromBackup(
-      await attachVerseText(page.citations),
-      dateIso
-    );
+    const readings = await attachVerseText(page.citations);
 
     return {
       date: dateIso,

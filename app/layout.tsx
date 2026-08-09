@@ -41,10 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col antialiased">
-        {/* Disabled in dev: local tunnels (e.g. Codespaces port forwarding)
-            redirect the first request to a forwarded port, and browsers
-            reject a service worker script served behind a redirect. */}
-        <SerwistProvider swUrl="/serwist/sw.js" disable={process.env.NODE_ENV !== "production"}>
+        <SerwistProvider swUrl="/serwist/sw.js">
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             {children}
           </ThemeProvider>
